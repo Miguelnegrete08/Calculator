@@ -28,7 +28,9 @@ function operation(num1, operator, num2){
             return multiply(num1, num2);
         case "/":
             return divide(num1, num2);
+        default:
+            return "INVALID OPERATOR"
     }
 }
 
-console.log(operation())
+console.log(operation(2,"*",0))
