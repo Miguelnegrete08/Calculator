@@ -1,6 +1,7 @@
-let num1 = 0;
+let num1 = null;
 let operator = "";
-let num2 = 0;
+let num2 = null;
+let startFresh = false
 
 btn = document.querySelectorAll("button");
 display = document.querySelector(".textContainer");
@@ -42,9 +43,9 @@ function operation(num1, operator, num2) {
 
 function clear() {
   display.textContent = "";
-  num1 = 0;
+  num1 = null;
   operator = "";
-  num2 = 0;
+  num2 = null;
 }
 
 function displayOperation(btn) {
@@ -55,25 +56,33 @@ function displayOperation(btn) {
     btnText === "*" ||
     btnText === "/"
   ) {
-    num1 = display.textContent;
-    display.textContent = "";
-    display.append(btnText);
+    if(num1 === null){
+      num1 = display.textContent;
+      operator = btnText;
+      startFresh = true;
+    }else{
+      num2 = display.textContent;
+      num1 = operation(num1, operator, num2);
+      operator = btnText;
+      display.textContent = num1;
+      startFresh = true;
+    }
   } else if (btnText === "=") {
     num2 = display.textContent;
-    result = operation(num1, operator, num2);
+    let result = operation(num1, operator, num2);
     display.textContent = `${result}`;
-  } else {
-    if (
-      display.textContent === "+" ||
-      display.textContent === "-" ||
-      display.textContent === "*" ||
-      display.textContent === "/"
-    ) {
-      operator = display.textContent;
-      display.textContent = "";
-    }
+    num1 = null
+    num2 = null
+    operator = ""
+    startFresh = true;
+  }else if(startFresh === true){
+    display.textContent = ""
+    display.append(btnText);
+    startFresh = false;
+  }else{
     display.append(btnText);
   }
+  
 }
 
 btn.forEach((el) => {
